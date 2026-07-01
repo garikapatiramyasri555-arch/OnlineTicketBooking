@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Ticket Booking System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <h2>🎫 Online Ticket Booking</h2>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/search">Search Tickets</a>
+        <a href="/booking">Book Ticket</a>
+        <a href="/mybookings">My Bookings</a>
+        <a href="/chatbot">AI Chatbot</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Book Your Journey Easily</h1>
+
+        <p>
+            Fast • Secure • Simple Ticket Booking
+        </p>
+
+        <a href="/search">
+            <button>Book Now</button>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="services">
+
+    <div class="card">
+        <h2>🚆 Train Tickets</h2>
+        <p>Book train tickets across India quickly.</p>
+    </div>
+
+    <div class="card">
+        <h2>🚌 Bus Tickets</h2>
+        <p>Reserve bus tickets with instant confirmation.</p>
+    </div>
+
+    <div class="card">
+        <h2>✈ Flight Tickets</h2>
+        <p>Find affordable domestic and international flights.</p>
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Online Ticket Booking System | Developed using Flask
+    </p>
+
+</footer>
+
+</body>
+</html>

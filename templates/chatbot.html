@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ticket Assistant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+}
+
+header{
+    background:#000;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    color:#00d4ff;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.chat-container{
+    width:80%;
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.chat-body{
+    height:500px;
+    overflow-y:auto;
+    padding:20px;
+    background:#f4f4f4;
+}
+
+.user{
+    text-align:right;
+    margin:10px 0;
+}
+
+.user span{
+    display:inline-block;
+    background:#007bff;
+    color:white;
+    padding:12px 18px;
+    border-radius:20px;
+    max-width:70%;
+}
+
+.bot{
+    text-align:left;
+    margin:10px 0;
+}
+
+.bot span{
+    display:inline-block;
+    background:#e6e6e6;
+    padding:12px 18px;
+    border-radius:20px;
+    max-width:70%;
+}
+
+.chat-form{
+    display:flex;
+    padding:20px;
+    border-top:1px solid #ddd;
+}
+
+.chat-form input{
+    flex:1;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.chat-form button{
+    margin-left:10px;
+    padding:15px 25px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+}
+
+.chat-form button:hover{
+    background:#0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🤖 AI Ticket Assistant</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/search">Search</a>
+        <a href="/booking">Booking</a>
+        <a href="/mybookings">My Bookings</a>
+    </nav>
+</header>
+
+<div class="chat-container">
+
+    <div class="chat-body" id="chatBody">
+
+        <div class="bot">
+            <span>🤖 Hello! Ask me anything about ticket booking.</span>
+        </div>
+
+    </div>
+
+    <form id="chatForm" class="chat-form">
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask anything..."
+            required>
+
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("chatForm");
+const messageInput = document.getElementById("message");
+const chatBody = document.getElementById("chatBody");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const message = messageInput.value;
+
+    chatBody.innerHTML += `
+        <div class="user">
+            <span>👤 ${message}</span>
+        </div>
+    `;
+
+    messageInput.value = "";
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: message
+        })
+    });
+
+    const data = await response.json();
+
+    chatBody.innerHTML += `
+        <div class="bot">
+            <span>🤖 ${data.reply}</span>
+        </div>
+    `;
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+});
+
+</script>
+
+</body>
+</html>

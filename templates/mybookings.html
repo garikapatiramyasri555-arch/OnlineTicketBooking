@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h2>🎫 Online Ticket Booking</h2>
+</div>
+
+<nav>
+<a href="/">Home</a>
+<a href="/search">Search</a>
+<a href="/booking">Book Ticket</a>
+</nav>
+
+</header>
+
+<div style="width:80%;margin:50px auto;background:white;color:black;padding:30px;border-radius:15px;">
+
+<h2 align="center">My Bookings</h2>
+
+<table border="1" width="100%" cellspacing="0" cellpadding="10">
+
+<tr style="background:#0077cc;color:white;">
+<th>Passenger</th>
+<th>Journey</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.name }}</td>
+    <td>{{ b.train }}</td>
+   <td>{{ b.date }}</td>
+    <td>Confirmed</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

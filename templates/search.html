@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Tickets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h2>🎫 Online Ticket Booking</h2>
+</div>
+
+<nav>
+<a href="/">Home</a>
+<a href="/booking">Book Ticket</a>
+<a href="/mybookings">My Bookings</a>
+</nav>
+
+</header>
+
+<form method="POST">
+
+<h2>Search Tickets</h2>
+
+<input type="text" name="source" placeholder="From" required>
+
+<input type="text" name="destination" placeholder="To" required>
+
+<input type="date" name="date" required>
+
+<button type="submit">Search Tickets</button>
+
+</form>
+
+</body>
+</html>
